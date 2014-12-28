@@ -17,7 +17,7 @@ $ git clone https://github.com/jacomyal/sigma.js.git
 $ cd sigma.js
 $ npm install
 ```
-For windows users please ensure the directory 'C:\Users\RT\AppData\Roaming\npm' exists. If not, manually create it.
+For windows users please ensure the directory 'C:\Users\UserName\AppData\Roaming\npm' exists. If not, manually create it.
 
 Sigma provides many code examples to show you what it can do and how to use it. Some of these examples load external data files, and you need to access them through a local server to see the examples working. You can use `npm start` to start a node.js based local HTTP server, included in the development dependencies:
 
