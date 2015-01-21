@@ -1,4 +1,4 @@
-Sigma is no more a all-in graph renderer based on the Canvas DOM element, but now a controller, that can be bound to some renderers.
+Sigma is no more a all-in graph renderer based on the Canvas DOM element, but now it is a controller, that can be bound to multiple renderers.
 
 Currently, in the trunk, sigma provides two different renderers:
 
@@ -7,7 +7,7 @@ Currently, in the trunk, sigma provides two different renderers:
 
 ## How it works
 
-When the user orders to display a graph, here is what happens to the nodes coordinates:
+When the user displays a graph, here is what happens to the nodes coordinates:
 
  1. The `sigma.middlewares.rescale` function will make the graph fit into the screen.
  2. Each camera will apply its position to each node.
