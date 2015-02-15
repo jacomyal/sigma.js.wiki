@@ -78,7 +78,7 @@ These methods are multiple, since the complexity of sigma requires some differen
    * This method calls the `render` method of each renderer.
    * It has been initially designed to render every renderers from inside sigma, but it actually should not be used from outside most of the time.
    * It returns the sigma instance.
- * **refresh()** : *sigma*
-   * This method calls the `render` method of each renderer, with the same arguments, but will also check if the renderer has a `process` method, and call it if it exists.
+ * **refresh(?*options*)** : *sigma*
+   * This method calls the `render` method of each renderer, with the same arguments, but will also check if the renderer has a `process` method, and call it if it exists. The method will trigger the spatial indexing of the graph. As this is a costly process, you may set the option `skipIndexation: true` to refresh without updating the spatial index.
    * **This is the method to call if you have changed anything in the graph**. And it is very important: For instance, any modification in the graph (even the most little, like one color or one label) will be observed in the WebGL renderer only after the `refresh` method has been called.
    * It returns the sigma instance.
