@@ -226,7 +226,11 @@ The following settings are dedicated to customize the appearance of hovered edge
 The following flags make possible to keep edges, labels and / or nodes to be drawn:
 
  * **drawLabels**
-   * Determines wether or not the labels should be drawn.
+   * Determines wether or not the node labels should be drawn.
+   * type: *boolean*
+   * default value: `true`
+ * **drawEdgeLabels**
+   * Determines wether or not the edge labels should be drawn.
    * type: *boolean*
    * default value: `true`
  * **drawEdges**
