@@ -63,7 +63,7 @@ It will work exactly the same to develop custom edges or labels renderers.
 
 Currently, the WebGL renderer draws nodes and edges on two different layers using WebGL. It will deal with labels, mouse and hovered nodes display with simple Canvas, exactly as the Canvas renderer does. The reason is that displaying texts with WebGL [is hard](http://delphic.me.uk/webgltext.html).
 
-The nodes and edges renderers are respectively stored in the packages `sigma.webgl.nodes` and `sigma.webgl.edges`, so you can add your own as plugins easily, as with the Canvas renderer. The difference is that a WebGL node or edge renderer is not a simple function: Check the end of `sigma.renderers.webgl.js` source code to have more information about how it works.
+The nodes and edges renderers are respectively stored in the packages `sigma.webgl.nodes` and `sigma.webgl.edges`, so you can add your own as plugins easily, as with the Canvas renderer. The difference is that a WebGL node or edge renderer is not a simple function: Check the end of [`sigma.renderers.webgl.js`](https://github.com/jacomyal/sigma.js/blob/master/src/renderers/sigma.renderers.webgl.js) for more information about how it works.
 
 Here is the precise description of the whole rendering process with WebGL:
 
