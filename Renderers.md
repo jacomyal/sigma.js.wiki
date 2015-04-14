@@ -13,7 +13,7 @@ When the user displays a graph, here is what happens to the nodes coordinates:
  2. Each camera will apply its position to each node.
  3. Each renderer will take the coordinates of its bound camera to render the nodes.
 
-With the Canvas renderer, to keep all these steps independent from each other, every of these routines takes a **prefix** as input and sets the coordinates with a new output. This makes possible to have multiple cameras running at the same time in the same sigma instance.
+With the Canvas renderer, to keep all these steps independent from each other, each of these routines takes a **prefix** as input and sets the coordinates with a new output. This makes possible to have multiple cameras running at the same time in the same sigma instance.
 
 But the WebGL renderer **uses matrices** instead of applying a function to every nodes at each step. Indeed, the main advantage of using WebGL is that the graphic card is much more powerful than the CPU to do matrices computations. So, each step is modelized as a matrix, and the product of all those matrices will be applied to each node at the final rendering step.
 
