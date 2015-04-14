@@ -12,7 +12,7 @@ So, anytime a component of a sigma's instance must retrieve a settings value, it
 
 Let's introduce the class that deals with this problem in sigma, **`sigma.classes.configurable`**. Basically, here is how it works:
 
- 1. It is a function that must be instanciated with some objects.
+ 1. It is a function that must be instantiated with some objects.
  2. It can retrieve, for a given key, a value from an object.
  3. If multiple objects are given, the function will return the first value found in an object where the key is.
  4. It is also possible to call it with more objects that will checked at first.
