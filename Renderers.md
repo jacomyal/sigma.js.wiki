@@ -20,7 +20,7 @@ But the WebGL renderer **uses matrices** instead of applying a function to every
 So, to sum up:
 
  * With the Canvas renderer, the nodes will go through different functions to determine the final coordinates. The advantage is that **you can do whatever** you want with functions, but it will be expensive, since the nodes array must be looped several times.
- * With the WebGL renderer, the nodes are never looped, and all the modifications to apply are synthetized in a unique matrix. The advantages is that **the nodes are never looped or modified** and **everything is computed on the graphic card**. But the biggest disadvantage is that you can only use matrices to modify nodes coordinates.
+ * With the WebGL renderer, the nodes are never looped, and all the modifications to apply are synthetized in a unique matrix. The advantage is that **the nodes are never looped or modified** and **everything is computed on the graphics card**. But the biggest disadvantage is that you can only use matrices to modify nodes coordinates.
 
 ## The Canvas renderer
 
