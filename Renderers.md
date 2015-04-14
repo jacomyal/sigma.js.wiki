@@ -30,7 +30,7 @@ It renders **only nodes that are on screen**, and **edges that have at least one
 
 To draw a node, the Canvas renderer will get its `type` attribute, and check in the `sigma.canvas.nodes` package if a nodes renderer is associated. It will use it if it exists, and `sigma.canvas.nodes.def` if not or if the node has actually no `type` attribute.
 
-And it works exactly the same for labels and edges, respectively with the packages `sigma.nodes.edges` and `sigma.nodes.labels`.
+It works exactly the same for labels and edges with the packages `sigma.nodes.edges` and `sigma.nodes.labels`, respectively.
 
 So, if you want to develop a custom nodes renderer, for instance one that displays the node as a square, you can just write a plugin that sets the function `sigma.canvas.nodes.squares`. The easiest way for you would be to get started on [Canvas drawing techniques](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Canvas_tutorial), and copy the code of the default nodes renderer: `sigma.canvas.nodes.def` before changing the code to make it actually draw a square.
 
