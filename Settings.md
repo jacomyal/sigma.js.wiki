@@ -1,9 +1,9 @@
 ## Settings in Sigma
 
-The configuration system in Sigma closely resembles the prototyping system found in JavaScript:
-1. Each module in Sigma - renderers, controllers, graphs, anything that inherits from `sigma.classes.configurable` - can have a settings object with one or more keys (often instantiated within its constructors). When a function calls for a particular setting, it will request the setting from this key first.
-2. If the module does not have its own settings object or the key is not found on it, it will then turn to the settings object on the `sigma` instance that is hosting it.
-3. If the settings object on the `sigma` instance does not have it, it will finally turn to the global settings stored in the `sigma.settings` object, which are instantiated to their default values in `sigma.settings.js`. You can modify this object directly to affect all instances of `sigma` in your application.
+The configuration system in Sigma closely resembles the prototyping system found in JavaScript:  
+1. Each module in Sigma - renderers, controllers, graphs, anything that inherits from `sigma.classes.configurable` - can have a settings object with one or more keys (often instantiated within its constructors). When a function calls for a particular setting, it will request the setting from this key first.  
+2. If the module does not have its own settings object or the key is not found on it, it will then turn to the settings object on the `sigma` instance that is hosting it.  
+3. If the settings object on the `sigma` instance does not have it, it will finally turn to the global settings stored in the `sigma.settings` object, which are instantiated to their default values in `sigma.settings.js`. You can modify this object directly to affect all instances of `sigma` in your application.  
 
 ## Available settings list
 
