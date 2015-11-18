@@ -1,98 +1,19 @@
-## How settings work in sigma
+## Settings in Sigma
 
-Sigma is a very complex library, made of several different interconnected components. And customizing sigma in nice ways often requires to change how some of these components work by changing their configuration. And this requires a pretty precise way to deal with settings.
-
-Here is a basic example to understand the problem:
-
- 1. It must be possible to have two running instances of sigma with different parameters.
- 2. It must be possible to have two running renderers of the same sigma instance with different parameters.
- 3. The settings of each renderer, of each instance, and the global settings must be modifiable at any time.
-
-So, anytime a component of a sigma's instance must retrieve a settings value, it will first be checked in its own configuration, then in the instance one, and finally in the global default settings.
-
-Let's introduce the class that deals with this problem in sigma, **`sigma.classes.configurable`**. Basically, here is how it works:
-
- 1. It is a function that must be instantiated with some objects.
- 2. It can retrieve, for a given key, a value from an object.
- 3. If multiple objects are given, the function will return the first value found in an object where the key is.
- 4. It is also possible to call it with more objects that will checked at first.
- 5. It is finally possible to embed more objects in it with its method `embedObjects`.
-
-And all the objects to search in can be dynamically changed, so this function never clones any object and just keeps reference to them.
-
-Here are some examples to make it simpler to understand:
-
-#### Instantiation
-```javascript
-var settings = new sigma.classes.configurable({
-  param1: 'abc',
-  param2: 42
-});
-```
-
-#### Retrieve a value
-```javascript
-console.log(settings('param1')); // ouputs 'abc'
-console.log(settings('param2')); // ouputs 42
-console.log(settings('param3')); // ouputs undefined
-```
-
-#### Retrieve a value through other objects
-```javascript
-console.log(settings({ param2: 'def' }, 'param1')); // ouputs 'abc'
-console.log(settings({ param2: 'def' }, 'param2')); // ouputs 'def'
-console.log(settings({ param2: 'def' }, 'param3')); // ouputs undefined
-```
-
-#### Embed other objects
-```javascript
-var embed = settings.embedObjects({ param2: 'def' });
-console.log(embed('param1')); // ouputs 'abc'
-console.log(embed('param2')); // ouputs 'def'
-console.log(embed('param3')); // ouputs undefined
-```
-
-It is also noticeable that the function returned by the `embedObjects` is a new configurable `instance`, which provides as well the possibility to pass objects before the key, and the `embedObjects` method. You can check the sourcecode to know more about it.
-
-#### Instantiation
-```javascript
-var multiSettings = new sigma.classes.configurable(
-  {
-    param1: 'abc',
-    param2: 42
-  },
-  {
-    param2: 123,
-    param3: 456,
-  }
-);
-
-console.log(multiSettings('param1')); // ouputs 'abc'
-console.log(multiSettings('param2')); // ouputs 123
-console.log(multiSettings('param3')); // ouputs 456
-console.log(multiSettings('param4')); // ouputs undefined
-```
+The configuration system in Sigma closely resembles the prototyping system found in JavaScript:
+1. Each module in Sigma - renderers, controllers, graphs, anything that inherits from `sigma.classes.configurable` - can have a settings object with one or more keys (often instantiated within its constructors). When a function calls for a particular setting, it will request the setting from this key first.
+2. If the module does not have its own settings object or the key is not found on it, it will then turn to the settings object on the `sigma` instance that is hosting it.
+3. If the settings object on the `sigma` instance does not have it, it will finally turn to the global settings stored in the `sigma.settings` object, which are instantiated to their default values in `sigma.settings.js`. You can modify this object directly to affect all instances of `sigma` in your application.
 
 ## Available settings list
-
-The default settings are stored in the `sigma.settings` object. In the code source, every default values are grouped in the `sigma.settings.js` file. If a plugin requires some default settings values, it is possible to add them directly in the `sigma.settings` object, without modifying the related core file.
 
 Here is an exhaustive list of every settings that are recognized by default by the different sigma's core components:
 
 ### Graph settings
 
- * **clone**
-   * Indicates if the data have to be cloned in methods to add nodes or edges.
-   * type: *boolean*
-   * default value: `true`
- * **immutable**
-   * Indicates if nodes "id" values and edges "id", "source" and "target" values must be set as immutable.
-   * type: *boolean*
-   * default value: `true`
- * **verbose**
-   * Indicates if sigma can log its errors and warnings.
-   * type: *boolean*
-   * default value: `false`
+ * **clone** (`Boolean`, default `true`): If `true`, the objects used to instantiate nodes and edges will be shallow-copied to the graph. If `false`, the same objects will be used (allowing you to maintain reference to them).
+ * **immutable** (`Boolean`, default `true`): If `true`, the critical properties of nodes and edges (`id`, `source`, and `target`) will be set as immutable.
+ * **verbose** (`Boolean`, default `true`): If `true`, Sigma will log its errors and warnings.
 
 ### Renderers settings
 
@@ -100,9 +21,7 @@ Note: To change the background of sigma, you have to change the CSS rules of the
 
 For everything else, here are the available settings:
 
- * **defaultNodeType**
-   * type: *string*
-   * default value: `"def"`
+ * **defaultNodeType** (`String`, default `"def"`): Indicates the default value of the `type` property on nodes that do not specify it, and thus the sub-renderer that will be invoked to draw them.
  * **defaultEdgeType**
    * type: *string*
    * default value: `"def"`
