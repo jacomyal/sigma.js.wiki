@@ -11,9 +11,11 @@ Here is an exhaustive list of every settings that are recognized by default by t
 
 ### Graph settings
 
- * **clone** (`Boolean`, default `true`): If `true`, the objects used to instantiate nodes and edges will be shallow-copied to the graph. If `false`, the same objects will be used (allowing you to maintain reference to them).
- * **immutable** (`Boolean`, default `true`): If `true`, the critical properties of nodes and edges (`id`, `source`, and `target`) will be set as immutable.
- * **verbose** (`Boolean`, default `true`): If `true`, Sigma will log its errors and warnings.
+| Property | Type | Default Value | Description |
+| -------- | ---- | ------------- | ----------- |
+| **clone** | `Boolean` | `true` | If `true`, the objects used to instantiate nodes and edges will be shallow-copied to the graph. If `false`, the same objects will be used (allowing you to maintain reference to them). |
+| **immutable** | `Boolean` | `true` | If `true`, the critical properties of nodes and edges (`id`, `source`, and `target`, as applicable) will be set as immutable. |
+| **verbose** | `Boolean` | `true` | If `true`, Sigma will log its errors and warnings. |
 
 ### Renderers settings
 
