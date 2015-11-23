@@ -23,26 +23,15 @@ Note: To change the background of sigma, you have to change the CSS rules of the
 
 For everything else, here are the available settings:
 
- * **defaultNodeType** (`String`, default `"def"`): Indicates the default value of the `type` property on nodes that do not specify it, and thus the sub-renderer that will be invoked to draw them.
- * **defaultEdgeType**
-   * type: *string*
-   * default value: `"def"`
- * **defaultLabelColor**
-   * type: *string*
-   * default value: `"#000"`
- * **defaultEdgeColor**
-   * type: *string*
-   * default value: `"#000"`
- * **defaultNodeColor**
-   * type: *string*
-   * default value: `"#000"`
- * **defaultLabelSize**
-   * type: *string*
-   * default value: `14`
- * **edgeColor**
-   * Indicates how to choose the edges color. Available values: `"source"`, `"target"`, `"default"`
-   * type: *string*
-   * default value: `"source"`
+| Property | Type | Default Value | Description |
+| -------- | ---- | ------------- | ----------- |
+| **defaultNodeType** | `String` | `"def"` | Indicates the default value of the `type` property on nodes that do not specify it, and thus the sub-renderer that will be invoked to draw them. |
+| **defaultEdgeType** | `String` | `"def"` | The default value on the `type` property of edges that do not specify it |
+| **defaultLabelColor** | `String` | `"#000"` | The default color of node labels |
+| **defaultEdgeColor** | `String` | `#000` | The default color of edges when **edgeColor** is set to `"default"` |
+| **defaultNodeColor** | `String` | `#000` | The default color of nodes |
+| **defaultLabelSize** | `String` | `14` | The default size of text used to draw node labels |
+| **edgeColor** | `String` | `"source"` | When no `color` property is defined on the edge, determines how to determine the color. `"source"` and `"target"` use that node's color, respectively, while `"default"` just uses the **defaultEdgeColor** setting. |
  * **minArrowSize**
    * Defines the minimal edge's arrow display size.
    * type: *number*
