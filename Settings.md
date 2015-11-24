@@ -32,37 +32,14 @@ For everything else, here are the available settings:
 | **defaultNodeColor** | `String` | `#000` | The default color of nodes |
 | **defaultLabelSize** | `String` | `14` | The default size of text used to draw node labels |
 | **edgeColor** | `String` | `"source"` | When no `color` property is defined on the edge, determines how to determine the color. `"source"` and `"target"` use that node's color, respectively, while `"default"` just uses the **defaultEdgeColor** setting. |
- * **minArrowSize**
-   * Defines the minimal edge's arrow display size.
-   * type: *number*
-   * default value: `0`
- * **font**
-   * type: *string*
-   * default value: `"arial"`
- * **fontStyle**
-   * type: *string*
-   * default value: `""`
-   * example: `"bold"`
- * **labelColor**
-   * Indicates how to choose the labels color. Available values: `"node"`, `"default"`
-   * type: *string*
-   * default value: `"default"`
- * **labelSize**
-   * Indicates how to choose the labels size. Available values: `"fixed"`, `"proportional"`
-   * type: *string*
-   * default value: `"fixed"`
- * **labelSizeRatio**
-   * The ratio between the font size of the label and the node size.
-   * type: *string*
-   * default value: `1`
- * **labelThreshold**
-   * The minimum size a node must have to see its label displayed.
-   * type: *number*
-   * default value: `8`
- * **webglOversamplingRatio**
-   * The oversampling factor used in WebGL renderer.
-   * type: *number*
-   * default value: `2`
+| **minArrowSize** | `Number` | `0` | Defines the minimal edge's arrow display size. |
+| **font** | `String` | `"arial"` | Defines the default font |
+| **fontStyle** | `String` | `""` | A CSS descriptor for drawing the chosen font |
+| **labelColor** | `String` | `"default"` | If set to `"node"`, the label will be drawn as the same computed color for the node. Otherwise, the default label color is used. |
+| **labelSize** | `String` | `"fixed"` | Indicates how to choose the label's size. Avaliable values: `"fixed"`, `"proportional"`|
+| **labelSizeRatio** | `Number` | `1` | The ratio between the font size of the label and the node size. |
+| **labelThreshold** | `Number` | `8` | The minimum size a node must have on screen to see its label displayed. This does not affect hovering behavior. |
+| **webglOversamplingRatio** | `Number` | `2` | The oversampling factor used in the WebGL renderer.
 
 The following settings are dedicated to customize the appearance of hovered nodes:
 
