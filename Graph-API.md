@@ -5,12 +5,12 @@
 **nodes()** : *array*
 **nodes( *string* )** : *object*
 **nodes( *array* )** : *array*
- * This methods is used to retrieve nodes from the graph. If no argument is given, then an array containing references to every node will be returned. The method can also be called with the ID of an node to only retrieve the related node, or an array of IDs to obtain an array of the specified nodes.
+ * This method is used to retrieve nodes from the graph. If no argument is given, then an array containing references to every node will be returned. The method can also be called with the ID of a node to only retrieve the related node, or an array of IDs to obtain an array of the specified nodes.
 
 **edges()** : *array*
 **edges( *string* )** : *object*
 **edges( *array* )** : *array*
- * This methods is used to retrieve edges from the graph. If no argument is given, then an array containing references to every edge will be returned. The method can also be called with the ID of an edge to only retrieve the related edge, or an array of IDs to obtain an array of the specified edges.
+ * This method is used to retrieve edges from the graph. If no argument is given, then an array containing references to every edge will be returned. The method can also be called with the ID of an edge to only retrieve the related edge, or an array of IDs to obtain an array of the specified edges.
 
 **addNode( *object* )** : *graph*
  * This method adds a node to the graph. The node must be an object, with a string under the key `id`. Except for this, it is possible to add any other attribute that will be preserved along all manipulations. If the graph option `clone` has the value 'true', the node will be cloned when added to the graph. Also, if the graph option `immutable` has the value 'true', its `id` will be defined as immutable.
