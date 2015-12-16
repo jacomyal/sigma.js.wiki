@@ -13,9 +13,9 @@ Here is an exhaustive list of every settings that are recognized by default by t
 
 | Property | Type | Default Value | Description |
 | -------- | ---- | ------------- | ----------- |
-| **clone** | `Boolean` | `true` | If `true`, the objects used to instantiate nodes and edges will be shallow-copied to the graph. If `false`, the same objects will be used (allowing you to maintain reference to them). |
-| **immutable** | `Boolean` | `true` | If `true`, the critical properties of nodes and edges (`id`, `source`, and `target`, as applicable) will be set as immutable. |
-| **verbose** | `Boolean` | `true` | If `true`, Sigma will log its errors and warnings. |
+| **clone** | Boolean | `true` | If `true`, the objects used to instantiate nodes and edges will be shallow-copied to the graph. If `false`, the same objects will be used (allowing you to maintain reference to them). |
+| **immutable** | Boolean | `true` | If `true`, the critical properties of nodes and edges (`id`, `source`, and `target`, as applicable) will be set as immutable. |
+| **verbose** | Boolean | `true` | If `true`, Sigma will log its errors and warnings. |
 
 ### Renderers settings
 
@@ -25,72 +25,39 @@ For everything else, here are the available settings:
 
 | Property | Type | Default Value | Description |
 | -------- | ---- | ------------- | ----------- |
-| **defaultNodeType** | `String` | `"def"` | Indicates the default value of the `type` property on nodes that do not specify it, and thus the sub-renderer that will be invoked to draw them. |
-| **defaultEdgeType** | `String` | `"def"` | The default value on the `type` property of edges that do not specify it |
-| **defaultLabelColor** | `String` | `"#000"` | The default color of node labels |
-| **defaultEdgeColor** | `String` | `#000` | The default color of edges when **edgeColor** is set to `"default"` |
-| **defaultNodeColor** | `String` | `#000` | The default color of nodes |
-| **defaultLabelSize** | `String` | `14` | The default size of text used to draw node labels |
-| **edgeColor** | `String` | `"source"` | When no `color` property is defined on the edge, determines how to determine the color. `"source"` and `"target"` use that node's color, respectively, while `"default"` just uses the **defaultEdgeColor** setting. |
-| **minArrowSize** | `Number` | `0` | Defines the minimal edge's arrow display size. |
-| **font** | `String` | `"arial"` | Defines the default font |
-| **fontStyle** | `String` | `""` | A CSS descriptor for drawing the chosen font |
-| **labelColor** | `String` | `"default"` | If set to `"node"`, the label will be drawn as the same computed color for the node. Otherwise, the default label color is used. |
-| **labelSize** | `String` | `"fixed"` | Indicates how to choose the label's size. Avaliable values: `"fixed"`, `"proportional"`|
-| **labelSizeRatio** | `Number` | `1` | The ratio between the font size of the label and the node size. |
-| **labelThreshold** | `Number` | `8` | The minimum size a node must have on screen to see its label displayed. This does not affect hovering behavior. |
-| **webglOversamplingRatio** | `Number` | `2` | The oversampling factor used in the WebGL renderer.
+| **defaultNodeType** | String | `"def"` | Indicates the default value of the `type` property on nodes that do not specify it, and thus the sub-renderer that will be invoked to draw them. |
+| **defaultEdgeType** | String | `"def"` | The default value on the `type` property of edges that do not specify it |
+| **defaultLabelColor** | String | `"#000"` | The default color of node labels |
+| **defaultEdgeColor** | String | `#000` | The default color of edges when **edgeColor** is set to `"default"` |
+| **defaultNodeColor** | String | `#000` | The default color of nodes |
+| **defaultLabelSize** | String | `14` | The default size of text used to draw node labels |
+| **edgeColor** | String | `"source"` | When no `color` property is defined on the edge, determines how to determine the color. `"source"` and `"target"` use that node's color, respectively, while `"default"` just uses the **defaultEdgeColor** setting. |
+| **minArrowSize** | Number | `0` | Defines the minimal edge's arrow display size. |
+| **font** | String | `"arial"` | Defines the default font |
+| **fontStyle** | String | `""` | A CSS descriptor for drawing the chosen font |
+| **labelColor** | String | `"default"` | If set to `"node"`, the label will be drawn as the same computed color for the node. Otherwise, the default label color is used. |
+| **labelSize** | String | `"fixed"` | Indicates how to choose the label's size. Avaliable values: `"fixed"`, `"proportional"`|
+| **labelSizeRatio** | Number | `1` | The ratio between the font size of the label and the node size. |
+| **labelThreshold** | Number | `8` | The minimum size a node must have on screen to see its label displayed. This does not affect hovering behavior. |
+| **webglOversamplingRatio** | Number | `2` | The oversampling factor used in the WebGL renderer.
 
 The following settings are dedicated to customize the appearance of hovered nodes:
 
- * **borderSize**
-   * The size of the border of hovered nodes.
-   * type: *number*
-   * default value: `0`
- * **defaultNodeBorderColor**
-   * The default hovered node border's color.
-   * type: *number*
-   * default value: `"#000"`
- * **hoverFont**
-   * The hovered node's label font. If an empty string, will heritate the "font" value.
-   * type: *number*
-   * default value: `""`
- * **hoverFontStyle**
-   * example: 'bold'
-   * type: *string*
-   * default value: `""`
- * **labelHoverShadow**
-   * Indicates how to choose the hovered nodes shadow color. Available values: `"node"`, `"default"`
-   * type: *string*
-   * default value: `"default"`
- * **labelHoverShadowColor**
-   * type: *string*
-   * default value: `"#000"`
- * **nodeHoverColor**
-   * Indicates how to choose the hovered nodes color. Available values: `"node"`, `"default"`
-   * type: *string*
-   * default value: `"node"`
- * **defaultNodeHoverColor**
-   * type: *string*
-   * default value: `"#000"`
- * **labelHoverBGColor**
-   * Indicates how to choose the hovered nodes background color. Available values: `"node"`, `"default"`
-   * type: *string*
-   * default value: `"default"`
- * **defaultHoverLabelBGColor**
-   * type: *string*
-   * default value: `"#fff"`
- * **labelHoverColor**
-   * Indicates how to choose the hovered labels color. Available values: `"node"`, `"default"`
-   * type: *string*
-   * default value: `"default"`
- * **defaultLabelHoverColor**
-   * type: *string*
-   * default value: `"#000"`
- * **singleHover**
-   * If true, then only one node can be hovered at a time.
-   * type: *boolean*
-   * default value: `false`
+| Property | Type | Default Value | Description |
+| -------- | ---- | ------------- | ----------- |
+| **borderSize** | Number | `0` | The size of the border of hovered nodes. |
+| **defaultNodeBorderColor** | String | `"#000"` | The default hovered node border's color. |
+| **hoverFont** | String | `""` | The hovered node's label font. If an empty string, will inherit the `"font"` setting. |
+| **hoverFontStyle** | String | `""` | The CSS style to apply to the hover font. |
+| **labelHoverShadow** | String | `"default"` | Indicates how to choose the hovered node's shadow color. If `"node"`, will choose the color based on the node's shadow color. |
+| **labelHoverShadowColor** | String | `"#000"` | The default color for the hovered node's shadow. |
+| **nodeHoverColor** | String | `"node"` | Indicates how to choose the hovered node's color. If `"node"`, the node's normal color will be used. If `"default"`, the setting will be used. |
+| **defaultNodeHoverColor** | String | `"#000"` | The default color of nodes when hovered. |
+| **labelHoverBGColor** | String | `"default"` | Indicates how to choose the hovered node's background color. If `"node"`, the node's normal color will be used. |
+| **defaultHoverLabelBGColor** | String | `"#fff"` | The default background color of hovered nodes' labels. |
+| **labelHoverColor** | String | `"default"` | Indicates how to choose the hovered label's color. If `"node"`, the node's color will be used. |
+| **defaultLabelHoverColor** | String | `"#000"` | The default text color of hovered labels. |
+| **singleHover** | Boolean | `false` | If `true`, then only one node can be hovered at a time - as is possible on touch or on custom captors. |
 
 The following settings are dedicated to customize the appearance of hovered edges:
 
@@ -129,7 +96,7 @@ The following flags make possible to keep edges, labels and / or nodes to be dra
    * type: *boolean*
    * default value: `true`
 
-A simple way to make sigma's manipulation way more fluid is to batch edges rendering. Also, keeping edges to be rendered when the scene is moved or dragged. The following settings are dedicated to deal with these questions:
+To speed up manipulation, Sigma is capable of batching edge rendering, distributing it to several frames. It is also capable of hiding the edges of the graph during drawing and animations. The following settings control these behaviors:
 
  * **batchEdgesDrawing**
    * Indicates if the edges must be drawn in several frames or in one frame, as the nodes and labels are drawn.
