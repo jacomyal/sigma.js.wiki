@@ -66,6 +66,7 @@ sigInst.renderers[0].bind("clickNode", function () { ... });
 ## Sigma camera events
 
 Sigma cameras fire one event:
+
 | Event | Description |
 |-------|-------------|
 | coordinatesUpdated | Fires when the camera has moved via `goTo()`. No data is provided - simply read the properties of the camera to get the new values. |
