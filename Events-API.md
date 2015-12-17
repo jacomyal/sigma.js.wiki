@@ -16,7 +16,7 @@ Multiple objects in Sigma can dispatch events, such as node and edge clicking an
 * **extend ( *target*, *args* )**:
   * Causes the given target object to implement `dispatcher`.
   
-# Sigma top-level events
+## Sigma top-level events
 
 Sigma renderers dispatch the following events with the provided arguments in the `data` object. Unless otherwise noted, each `data` object also contains a property called `captor` that contains the raw event data forwarded from the captor (described below).
 
@@ -63,7 +63,14 @@ or to the individual renderer:
 sigInst.renderers[0].bind("clickNode", function () { ... });
 ```
 
-# Sigma mouse events
+## Sigma camera events
+
+Sigma cameras fire one event:
+| Event | Description |
+|-------|-------------|
+| coordinatesUpdated | Fires when the camera has moved via `goTo()`. No data is provided - simply read the properties of the camera to get the new values. |
+
+## Sigma mouse events
 
 Sigma captors dispatch the following raw mouse events, with data found in the `captor` property of most top-level events:
 
