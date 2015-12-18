@@ -61,71 +61,37 @@ The following settings are dedicated to customize the appearance of hovered node
 
 The following settings are dedicated to customize the appearance of hovered edges:
 
- * **edgeHoverColor**
-   * Indicates how to choose the edges hover color. Available values: `"edge"`, `"default"`
-   * type: *string*
-   * default value: `"edge"`
- * **edgeHoverSizeRatio**
-   * The size multiplicator of hovered edges.
-   * type: *number*
-   * default value: `1`
- * **defaultEdgeHoverColor**
-   * type: *string*
-   * default value: `"#000"`
- * **edgeHoverExtremities**
-   * Indicates if the edge extremities must be hovered when the edge is hovered.
-   * type: *boolean*
-   * default value: `false`
+| Property | Type | Default Value | Description |
+| -------- | ---- | ------------- | ----------- |
+| **edgeHoverColor** | String | `"edge"` | Indicates how to choose the edges' hover color. If `"default"`, will use the default color in the settings. |
+| **defaultEdgeHoverColor** | String | `"#000"` | The default edge hover color.
+| **edgeHoverSizeRatio** | Number | `1` | Indicates how much to multiply edge size by when hovered |
+| **edgeHoverExtremities** | Boolean | `false` | Indicates whether or not the edge's extremities (the nodes the edge connects) should be hovered with the edge.|
 
-The following flags make possible to keep edges, labels and / or nodes to be drawn:
+If you wish, you can disable edge or node drawing entirely:
 
- * **drawLabels**
-   * Determines wether or not the node labels should be drawn.
-   * type: *boolean*
-   * default value: `true`
- * **drawEdgeLabels**
-   * Determines wether or not the edge labels should be drawn.
-   * type: *boolean*
-   * default value: `true`
- * **drawEdges**
-   * Determines wether or not the edges should be drawn.
-   * type: *boolean*
-   * default value: `true`
- * **drawNodes**
-   * Determines wether or not the nodes should be drawn.
-   * type: *boolean*
-   * default value: `true`
+| Property | Type | Default Value | Description |
+| -------- | ---- | ------------- | ----------- |
+| **drawLabels** | Boolean | `true` | Determines whether or not to draw node labels. |
+| **drawEdgeLabels** | Boolean | `true` | Determines whether or not to draw edge labels. |
+| **drawEdges** | Boolean | `true` | Determines whether or not to draw edges. |
+| **drawNodes** | Boolean | `true` | Determines whether or not to draw nodes. |
 
 To speed up manipulation, Sigma is capable of batching edge rendering, distributing it to several frames. It is also capable of hiding the edges of the graph during drawing and animations. The following settings control these behaviors:
 
- * **batchEdgesDrawing**
-   * Indicates if the edges must be drawn in several frames or in one frame, as the nodes and labels are drawn.
-   * type: *boolean*
-   * default value: `false`
- * **hideEdgesOnMove**
-   * Indicates if the edges must be hidden during dragging and animations.
-   * type: *boolean*
-   * default value: `false`
- * **canvasEdgesBatchSize**
-   * The number of edges to draw per batch in the Canvas renderer when the setting **"batchEdgesDrawing"** is true.
-   * type: *number*
-   * default value: `500`
- * **webglEdgesBatchSize**
-   * The number of edges to draw per batch in the WebGL renderer when the setting **"batchEdgesDrawing"** is true.
-   * type: *number*
-   * default value: `1000`
+| Property | Type | Default Value | Description |
+| -------- | ---- | ------------- | ----------- |
+| **batchEdgesDrawing** | Boolean | `false` | Indicates whether or not to spread edge rendering over multiple frames. |
+| **canvasEdgesBatchSize** | Number | `500` | The number of edges to batch on the canvas renderer with batch drawing enabled. |
+| **webglEdgesBatchSize** | Number | `1000` | The number of edges to batch on the WebGL renderer with batch drawing enabled. |
+| **hideEdgesOnMove** | Boolean | `false` | If true, then edges won't draw during dragging or animations. |
 
 ### Rescale settings
 
- * **scalingMode**
-   * Indicates of to scale the graph relatively to its container. Available values: `"inside"`, `"outside"`
-   * type: *string*
-   * default value: `"inside"`
-
- * **sideMargin**
-   * The margin to keep around the graph.
-   * type: *number*
-   * default value: `0`
+| Property | Type | Default Value | Description |
+| -------- | ---- | ------------- | ----------- |
+| **scalingMode** | String | `"inside"` | Indicates of to scale the graph relatively to its container. Available values: `"inside"`, `"outside"` |
+| **sideMargin** | Number | `0` | The margin (in pixels) to keep around the graph |
 
 The following settings determine the size of the smallest and the biggest node / edges on the screen when the camera ratio is 0. This mapping makes easier to display the graph, avoiding too big nodes that take half of the screen, or too small ones that are not readable. If the min and max parameters are equals, then the minimal display size will be 0 and the maximal will be equal to the given value. And if they are both equal to 0, then there is no mapping, and the radius of the nodes will be their size.
 
