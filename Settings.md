@@ -95,93 +95,37 @@ To speed up manipulation, Sigma is capable of batching edge rendering, distribut
 
 The following settings determine the size of the smallest and the biggest node / edges on the screen when the camera ratio is 0. This mapping makes easier to display the graph, avoiding too big nodes that take half of the screen, or too small ones that are not readable. If the min and max parameters are equals, then the minimal display size will be 0 and the maximal will be equal to the given value. And if they are both equal to 0, then there is no mapping, and the radius of the nodes will be their size.
 
- * **minEdgeSize**
-   * type: *number*
-   * default value: `0.5`
- * **maxEdgeSize**
-   * type: *number*
-   * default value: `1`
- * **minNodeSize**
-   * type: *number*
-   * default value: `1`
- * **maxNodeSize**
-   * type: *number*
-   * default value: `8`
+| Property | Type | Default Value |
+| -------- | ---- | ------------- |
+| **minEdgeSize** | Number | `0.5` |
+| **maxEdgeSize** | Number | `1` |
+| **minNodeSize** | Number | `1` |
+| **maxNodeSize** | Number | `8` |
 
 ### Captors settings
 
- * **touchEnabled**
-   * Use it to enable or disable the touch support.
-   * type: *boolean*
-   * default value: `true`
- * **mouseEnabled**
-   * Use it to enable or disable the mouse support.
-   * type: *boolean*
-   * default value: `true`
- * **mouseWheelEnabled**
-   * Use it to enable or disable the mouse wheel support.
-   * type: *boolean*
-   * default value: `true`
- * **doubleClickEnabled**
-   * Use it to enable or disable the zoom on double-click.
-   * type: *boolean*
-   * default value: `true`
- * **eventsEnabled**
-   * Defined whether the internal events such as "clickNode" can be used.
-   * type: *boolean*
-   * default value: `true`
- * **zoomingRatio**
-   * Defines by how much multiplicating the zooming level when the user zooms with the mouse-wheel.
-   * type: *number*
-   * default value: `1.7`
- * **doubleClickZoomingRatio**
-   * Defines by how much multiplicating the zooming level when the user zooms by double clicking.
-   * type: *number*
-   * default value: `2.2`
- * **zoomMin**
-   * The minimum zooming level.
-   * type: *number*
-   * default value: `0.0625` (== 1 / 16)
- * **zoomMax**
-   * The maximum zooming level.
-   * type: *number*
-   * default value: `2`
- * **mouseZoomDuration**
-   * The duration of animations following a mouse scrolling.
-   * type: *number*
-   * default value: `200`
- * **doubleClickZoomDuration**
-   * The duration of animations following a mouse double click.
-   * type: *number*
-   * default value: `200`
- * **mouseInertiaDuration**
-   * The duration of animations following a mouse dropping.
-   * type: *number*
-   * default value: `200`
- * **mouseInertiaRatio**
-   * The inertia power (mouse captor).
-   * type: *number*
-   * default value: `3`
- * **touchInertiaDuration**
-   * The duration of animations following a touch dropping.
-   * type: *number*
-   * default value: `200`
- * **touchInertiaRatio**
-   * The inertia power (touch captor).
-   * type: *number*
-   * default value: `3`
- * **doubleClickTimeout**
-   * The maximum time between two clicks to make it a double click.
-   * type: *number*
-   * default value: `300`
- * **doubleTapTimeout**
-   * The maximum time between two taps to make it a double tap.
-   * type: *number*
-   * default value: `300`
- * **dragTimeout**
-   * The maximum time of dragging to trigger inertia.
-   * type: *number*
-   * default value: `200`
+These settings configure Sigma's input captors
+
+| Property | Type | Default Value | Description |
+| -------- | ---- | ------------- | ----------- |
+| **touchEnabled** | Boolean | `true` | Indicates whether or not touch support is enabled |
+| **mouseEnabled** | Boolean | `true` | Indicates whether or not mouse support is enabled |
+| **mouseWheelEnabled** | Boolean | `true` | Indicates whether or not the mouse wheel is enabled |
+| **doubleClickEnabled** | Boolean | `true` | Indicates whether or not the graph can be zoomed on double-click |
+| **eventsEnabled** | Boolean | `true` | Indicates whether the captors dispatch [events](Events-API) |
+| **zoomingRatio** | Number | `1.7` | Determines how much the graph zooms with each turn of the mouse wheel |
+| **doubleClickZoomingRatio** | Number | Determines how much the graph zooms with each double-click |
+| **zoomMin** | Number | `0.0625` | The minimum zoom level |
+| **zoomMax** | Number | `2` | The maximum zoom level |
+| **mouseZoomDuration** | Number | `200` | The duration of a mouse wheel zoom animation in milliseconds |
+| **doubleClickZoomDuration** | Number | `200` | The duration of a double-click zoom animation in milliseconds |
+| **mouseInertiaDuration** | Number | `200` | The duration of mouse-drag inertia in milliseconds |
+| **mouseInertiaRatio** | Number | `3` | The inertial power of the mouse |
+| **touchInertiaDuration** | Number | `200` | The duration of touch-drag inertia in milliseconds |
+| **touchInertiaRatio** | Number | `3` | The inertial power of the touch captor |
+| **doubleClickTimeout** | Number | `300` | The time required for two clicks to be recognized as a double click |
+| **doubleTapTimeout** | Number | `300` | The time required for two taps to be recognized as a double tap |
+| **dragTimeout** | Number | `200` | The maximum time of dragging to trigger inertia |
 
 ### Global settings
 
