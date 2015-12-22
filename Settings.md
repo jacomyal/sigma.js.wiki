@@ -114,7 +114,7 @@ These settings configure Sigma's input captors
 | **doubleClickEnabled** | Boolean | `true` | Indicates whether or not the graph can be zoomed on double-click |
 | **eventsEnabled** | Boolean | `true` | Indicates whether the captors dispatch [events](Events-API) |
 | **zoomingRatio** | Number | `1.7` | Determines how much the graph zooms with each turn of the mouse wheel |
-| **doubleClickZoomingRatio** | Number | Determines how much the graph zooms with each double-click |
+| **doubleClickZoomingRatio** | Number | `2.2` | Determines how much the graph zooms with each double-click |
 | **zoomMin** | Number | `0.0625` | The minimum zoom level |
 | **zoomMax** | Number | `2` | The maximum zoom level |
 | **mouseZoomDuration** | Number | `200` | The duration of a mouse wheel zoom animation in milliseconds |
