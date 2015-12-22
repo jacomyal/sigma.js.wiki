@@ -47,16 +47,16 @@ Cameras expose the following properties:
 
 | Property | Description |
 |----------|-------------|
-| **graph** | (Read only) Returns the graph this camera is bound to |
-| **id** | (Read only) Returns the unique string ID of this camera |
-| **readPrefix** | (Read only) Returns the preferred input prefix for node coordinate transformations |
-| **prefix** | (Read only) Returns the preferred output prefix for node coordinate transformations |
+| **graph** | **(Read only)** Returns the graph this camera is bound to |
+| **id** | **(Read only)** Returns the unique string ID of this camera |
+| **readPrefix** | **(Read only)** Returns the preferred input prefix for node coordinate transformations |
+| **prefix** | **(Read only)** Returns the preferred output prefix for node coordinate transformations |
 | **x** | The center x position of the camera on the graph
 | **y** | The center y position of the camera on the graph
 | **ratio** | The scaling ratio of the camera
 | **angle** | The rotation angle of the camera
-| **isAnimated** | Indicates whether or not a camera is active |
-| **settings** | The settings object for this camera |
+| **isAnimated** | Indicates whether or not a camera's position is being animated |
+| **settings** | The [settings](Settings) object for this camera |
 
 The properties `x`, `y`, `ratio`, and `angle` should be set via the `goTo()` method so that other objects may be informed that the camera has moved.
 
