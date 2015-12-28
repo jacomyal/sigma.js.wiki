@@ -129,38 +129,16 @@ These settings configure Sigma's input captors
 
 ### Global settings
 
- * **autoResize**
-   * Determines whether the instance has to refresh itself automatically when a "resize" event is dispatched from the window object.
-   * type: *boolean*
-   * default value: `true`
- * **autoRescale**
-   * Determines whether the "rescale" middleware has to be called automatically for each camera on refresh.
-   * type: *boolean*
-   * default value: `true`
- * **enableCamera**
-   * If set to `false`, the camera method `goTo` will basically do nothing.
-   * type: *boolean*
-   * default value: `true`
- * **enableHovering**
-   * If set to `false`, the nodes cannot be hovered.
-   * type: *boolean*
-   * default value: `true`
- * **enableEdgeHovering**
-   * If set to `true`, the edges can be hovered.
-   * type: *boolean*
-   * default value: `false`
- * **edgeHoverPrecision**
-   * The size of the area around the edges to activate hovering.
-   * type: *number*
-   * default value: `5`
- * **rescaleIgnoreSize**
-   * If set to `true`, the rescale middleware will ignore node sizes to determine the graphs boundings.
-   * type: *boolean*
-   * default value: `false`
- * **skipErrors**
-   * Determines if the core has to try to catch errors on rendering.
-   * type: *boolean*
-   * default value: `false`
+| Property | Type | Default Value | Description |
+| -------- | ---- | ------------- | ----------- |
+| **autoResize** | Boolean | `true` | If true, the instance will refresh itself whenever a `resize` event is dispatched from the window object. |
+| **autoRescale** | Boolean | `true` | If true, the cameras will rescale automatically when Sigma refreshes (it will call the "rescale" middleware). |
+| **enableCamera** | Boolean | `true` | If false, the camera will not move when `goTo` is called. |
+| **enableHovering** | Boolean | `true` | If true, nodes can be hovered over to display special rendering and detail text. |
+| **enableEdgeHovering** | Boolean | `false` | If set to `true`, the edges can be hovered to display special rendering and detail text. Currently, edge hovering only works on the Canvas renderer. |
+| **edgeHoverPrecision** | Number | `5` | The size of the area around the edges to activate hovering. |
+| **rescaleIgnoreSize** | Boolean | `false` | If set to `true`, the camera rescale routines will ignore node sizes to determine graph bounds. |
+| **skipErrors** | Boolean | `false` | If `true`, Sigma will catch and ignore rendering errors. |
 
 ### Camera settings
 
@@ -168,16 +146,13 @@ The power degrees applied to the nodes / edges size relatively to the zooming le
  * `onScreenR = Math.pow(zoom, nodesPowRatio) * R`
  * `onScreenT = T / Math.pow(zoom, edgesPowRatio)`
 
- * **nodesPowRatio**
-   * type: *number*
-   * default value: `0.5`
- * **edgesPowRatio**
-   * type: *number*
-   * default value: `0.5`
+| Property | Type | Default Value |
+| -------- | ---- | ------------- |
+| **nodesPowRatio** | Number | `0.5` |
+| **edgesPowRatio** | Number | `0.5` |
 
 ### Animations settings
 
- * **animationsTime**:
-   * The default animation time.
-   * type: *number*
-   * default value: `200`
+| Property | Type | Default Value | Description |
+| -------- | ---- | ------------- | ----------- |
+| **animationsTime** | Number | `200` | The default duration for animations created with the Animations plugin. |
