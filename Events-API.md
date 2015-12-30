@@ -63,6 +63,8 @@ or to the individual renderer:
 sigInst.renderers[0].bind("clickNode", function () { ... });
 ```
 
+Sigma does not fire manipulation events such as panning and zooming - the captors handle this automatically. 
+
 ## Sigma top-level events
 
 In addition to the render event, the sigma instance itself also fires a few general-information events:
@@ -116,4 +118,4 @@ To use a custom captor, add its constructor to the configuration object in the p
       captors: [my_captor_constructor]
     });
 
-Sigma captors do not implement any methods or properties inherently, but are expected to implement [`sigma.classes.dispatcher`](Events-API) and should dispatch the events mentioned above with the appropriate data.
+Sigma captors do not implement any methods or properties inherently, but are expected to implement [`sigma.classes.dispatcher`](Events-API) and should dispatch the events mentioned above with the appropriate data. Captors also need to modify the camera for manipulation events such as panning and zooming - they need not forward this to the user.
