@@ -106,7 +106,7 @@ Captor constructors have the following signature:
 taking the following parameters:
 
 - **target**: the DOM element that the captor is expected to attach events to
-- **camera**: the Sigma [camera](Camera_API) for the renderer context
+- **camera**: the Sigma [camera](Camera-API) for the renderer context
 - **settings**: the Sigma [settings](Settings) function for the captor
 
 To use a custom captor, add its constructor to the configuration object in the property `captors`:
@@ -116,4 +116,4 @@ To use a custom captor, add its constructor to the configuration object in the p
       captors: [my_captor_constructor]
     });
 
-Sigma captors do not implement any methods or properties inherently, but are expected to implement [`sigma.classes.dispatcher`](Events_API) and should dispatch the events mentioned above with the appropriate data.
+Sigma captors do not implement any methods or properties inherently, but are expected to implement [`sigma.classes.dispatcher`](Events-API) and should dispatch the events mentioned above with the appropriate data.
