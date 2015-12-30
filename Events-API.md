@@ -93,4 +93,27 @@ Sigma captors dispatch the following raw mouse events, with data found in the `c
 
 Each event, except for `mouseout`, will provide a data object with the same event information as the underlying mouse events, including the `clientX`, `clientY`, `ctrlKey`, `metaKey`, `altKey`, and `shiftKey` properties from the  [DOM Level 2 specification](http://www.w3.org/TR/DOM-Level-2-Events/events.html#Events-MouseEvent), and also adding cross-browser standardized `x` and `y` properties.
 
-Sigma does not redispatch mouse wheel or touch events - the captor objects handle the behavior for those internally. If you wish to change this or any other behavior, you must define a custom class in `sigma.captors`.
+Sigma does not redispatch mouse wheel or touch events - the captor objects handle the behavior for those internally. If you wish to change this or any other behavior, you must define a custom captor.
+
+# Writing a Custom Captor
+
+The default captors (`mouse` and `touch`) should suit most purposes, and Sigma is designed to primarily use those. However, if you wish to support other events (such as network events or platform-specific gesture APIs), you can write a custom captor.
+
+Captor constructors have the following signature:
+
+    new captor_constructor(target, camera, settings)
+
+taking the following parameters:
+
+- **target**: the DOM element that the captor is expected to attach events to
+- **camera**: the Sigma [camera](Camera_API) for the renderer context
+- **settings**: the Sigma [settings](Settings) function for the captor
+
+To use a custom captor, add its constructor to the configuration object in the property `captors`:
+
+    sigInst.addRenderer({
+      container: document.getElementById("graph-container"), 
+      captors: [my_captor_constructor]
+    });
+
+Sigma captors do not implement any methods or properties inherently, but are expected to implement [`sigma.classes.dispatcher`](Events_API) and should dispatch the events mentioned above with the appropriate data.
