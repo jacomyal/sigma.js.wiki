@@ -99,7 +99,7 @@ For instance, here is how to draw the edges with a specific color instead of the
 ```javascript
 s.settings({
   edgeColor: 'default',
-  defaultEdgeColor: 'grey'
+  defaultEdgeColor: '#999'
 });
 
 // Refresh the graph to see the changes:
