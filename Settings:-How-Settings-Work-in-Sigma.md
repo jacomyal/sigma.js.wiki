@@ -32,24 +32,24 @@ var settings = new sigma.classes.configurable({
 
 #### Retrieve a value
 ```javascript
-console.log(settings('param1')); // ouputs 'abc'
-console.log(settings('param2')); // ouputs 42
-console.log(settings('param3')); // ouputs undefined
+console.log(settings('param1')); // outputs 'abc'
+console.log(settings('param2')); // outputs 42
+console.log(settings('param3')); // outputs undefined
 ```
 
 #### Retrieve a value through other objects
 ```javascript
-console.log(settings({ param2: 'def' }, 'param1')); // ouputs 'abc'
-console.log(settings({ param2: 'def' }, 'param2')); // ouputs 'def'
-console.log(settings({ param2: 'def' }, 'param3')); // ouputs undefined
+console.log(settings({ param2: 'def' }, 'param1')); // outputs 'abc'
+console.log(settings({ param2: 'def' }, 'param2')); // outputs 'def'
+console.log(settings({ param2: 'def' }, 'param3')); // outputs undefined
 ```
 
 #### Embed other objects
 ```javascript
 var embed = settings.embedObjects({ param2: 'def' });
-console.log(embed('param1')); // ouputs 'abc'
-console.log(embed('param2')); // ouputs 'def'
-console.log(embed('param3')); // ouputs undefined
+console.log(embed('param1')); // outputs 'abc'
+console.log(embed('param2')); // outputs 'def'
+console.log(embed('param3')); // outputs undefined
 ```
 
 It is also noticeable that the function returned by the `embedObjects` is a new configurable `instance`, which provides as well the possibility to pass objects before the key, and the `embedObjects` method. You can check the sourcecode to know more about it.
@@ -67,8 +67,8 @@ var multiSettings = new sigma.classes.configurable(
   }
 );
 
-console.log(multiSettings('param1')); // ouputs 'abc'
-console.log(multiSettings('param2')); // ouputs 123
-console.log(multiSettings('param3')); // ouputs 456
-console.log(multiSettings('param4')); // ouputs undefined
+console.log(multiSettings('param1')); // outputs 'abc'
+console.log(multiSettings('param2')); // outputs 123
+console.log(multiSettings('param3')); // outputs 456
+console.log(multiSettings('param4')); // outputs undefined
 ```
