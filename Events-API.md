@@ -118,4 +118,4 @@ To use a custom captor, add its constructor to the configuration object in the p
       captors: [my_captor_constructor]
     });
 
-Sigma captors do not implement any methods or properties inherently, but are expected to implement [`sigma.classes.dispatcher`](Events-API) and should dispatch the events mentioned above with the appropriate data. Captors also need to modify the camera for manipulation events such as panning and zooming - they need not forward this to the user
+Sigma captors do not implement any methods or properties inherently, but are expected to implement [`sigma.classes.dispatcher`](Events-API) and should dispatch the events mentioned above with the appropriate data. Captors also need to modify the camera for manipulation events such as panning and zooming - they need not forward this to the user.
