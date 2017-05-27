@@ -25,7 +25,7 @@ Sigma provides many code examples to show you what it can do and how to use it. 
 $ cd sigma.js
 $ npm start
 ```
-
+test
 Then, you will have access to the examples list at [http://localhost:8000/examples](http://localhost:8000/examples).
 
 ## Overview
