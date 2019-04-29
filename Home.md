@@ -111,7 +111,7 @@ s.refresh();
 
 
  - npm install sigma -save
- - npm install sigm-webpack -save
+ - npm install sigma-webpack -save
  - Open angular.json file in a text editor
  - Look for "architect" -> "build" -> "options" -> "assets". Assets takes and array of settings. Add {"glob": "**/*", "input":"./node_modules/sigma/build", "output": "/assets/lib" }
  - Look for "architect" -> "build" -> "options" -> "scripts". Scripts tells angular to include the files when it compiles the application. Add "src/assets/lib/sigma/sigma.conf.js","node_modules/sigma/build/sigma.min.js"
