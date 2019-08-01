@@ -132,7 +132,7 @@ These settings configure Sigma's input captors
 | Property | Type | Default Value | Description |
 | -------- | ---- | ------------- | ----------- |
 | **autoResize** | Boolean | `true` | If true, the instance will refresh itself whenever a `resize` event is dispatched from the window object. |
-| **autoRescale** | Boolean | `true` | If true, the cameras will rescale automatically when Sigma refreshes (it will call the "rescale" middleware). |
+| **autoRescale** | Boolean || ['nodePosition', 'nodeSize', 'edgeSize'] | `true` | If true, the cameras will rescale automatically when Sigma refreshes (it will call the "rescale" middleware). |
 | **enableCamera** | Boolean | `true` | If false, the camera will not move when `goTo` is called. |
 | **enableHovering** | Boolean | `true` | If true, nodes can be hovered over to display special rendering and detail text. |
 | **enableEdgeHovering** | Boolean | `false` | If set to `true`, the edges can be hovered to display special rendering and detail text. Currently, edge hovering only works on the Canvas renderer. |
