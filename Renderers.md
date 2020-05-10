@@ -1,4 +1,4 @@
-Sigma is no more a all-in graph renderer based on the Canvas DOM element, but now it is a controller, that can be bound to multiple renderers.
+Sigma is no more an all-in graph renderer based on the Canvas DOM element, but now it is a controller, that can be bound to multiple renderers.
 
 Currently, in the trunk, sigma provides two different renderers:
 
